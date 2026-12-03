@@ -1,6 +1,6 @@
-# treeshake
+# treeshakeprose
 
-A writing skill for AI coding agents. A tree shaker drops every module nothing imports. treeshake does the same to prose: a sentence ships only if the reader needs it.
+A writing skill for AI coding agents. A tree shaker drops every module nothing imports. treeshakeprose does the same to prose: a sentence ships only if the reader needs it.
 
 Text written with it puts the point first. It uses short paragraphs, prose for reasoning, and bullets for parallel items. It names the real function, flag, or number instead of describing it. It has none of the usual AI tells: not-X-but-Y contrasts, one-line closers, forced triads, dashes everywhere, bold list labels, inflated words, or chatbot wrappers.
 
@@ -9,7 +9,7 @@ It works for docs, READMEs, RFCs, PR descriptions, commit messages, notes, statu
 ## What's in it
 
 ```text
-skills/treeshake/
+skills/treeshakeprose/
   SKILL.md                       the rules and the editing process
   references/ai-tells.md         26 AI-writing patterns, with before and after examples
   references/elements-of-style.md  Strunk (1918), for grammar and usage questions
@@ -24,16 +24,16 @@ The agent loads `SKILL.md` when it writes or edits prose. It reads the two refer
 As a plugin:
 
 ```bash
-claude plugin marketplace add javid-gulamaliyev/treeshake
-claude plugin install treeshake@treeshake
+claude plugin marketplace add javid-gulamaliyev/treeshakeprose
+claude plugin install treeshakeprose@treeshakeprose
 ```
 
 Or copy the skill folder into your personal skills (all projects) or one project's skills:
 
 ```bash
-git clone https://github.com/javid-gulamaliyev/treeshake
-cp -r treeshake/skills/treeshake ~/.claude/skills/        # all projects
-cp -r treeshake/skills/treeshake .claude/skills/          # this project only
+git clone https://github.com/javid-gulamaliyev/treeshakeprose
+cp -r treeshakeprose/skills/treeshakeprose ~/.claude/skills/        # all projects
+cp -r treeshakeprose/skills/treeshakeprose .claude/skills/          # this project only
 ```
 
 ### Codex, Cursor, GitHub Copilot, Gemini CLI, and others
@@ -41,10 +41,10 @@ cp -r treeshake/skills/treeshake .claude/skills/          # this project only
 The [skills CLI](https://github.com/vercel-labs/skills) detects your agents and installs into each one's skills folder:
 
 ```bash
-npx skills add javid-gulamaliyev/treeshake
+npx skills add javid-gulamaliyev/treeshakeprose
 ```
 
-To install by hand, copy `skills/treeshake` into the folder your tool reads:
+To install by hand, copy `skills/treeshakeprose` into the folder your tool reads:
 
 | Tool | All projects | One project |
 |---|---|---|
@@ -64,17 +64,17 @@ Paste the body of `SKILL.md` (everything below the front matter) into the tool's
 Most agents load the skill on their own when they write prose. To call it directly, name it in a prompt:
 
 ```text
-Use treeshake to write the PR description.
-Run treeshake on docs/architecture.md.
+Use treeshakeprose to write the PR description.
+Run treeshakeprose on docs/architecture.md.
 ```
 
-In Claude Code, `/treeshake` also works.
+In Claude Code, `/treeshakeprose` also works.
 
 When it edits an existing file, it changes prose only. Code, commands, paths, front matter, and link targets stay as they are. If you give it a sample of your own writing, it matches your voice over its defaults.
 
 ## Credits and license
 
-treeshake merges four sources:
+treeshakeprose merges four sources:
 
 - The AI-tell catalog is adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT).
 - The document-mode and sentence rules are adapted from the [pstack technical-writing skill](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT).

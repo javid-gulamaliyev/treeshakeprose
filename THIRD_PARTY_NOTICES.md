@@ -1,10 +1,10 @@
 # Third-party notices
 
-treeshake adapts material from the projects below. Their licenses apply to the adapted parts.
+treeshakeprose adapts material from the projects below. Their licenses apply to the adapted parts.
 
 ## humanizer
 
-Source: https://github.com/blader/humanizer. Used in `skills/treeshake/references/ai-tells.md` and the tell rules in `SKILL.md`.
+Source: https://github.com/blader/humanizer. Used in `skills/treeshakeprose/references/ai-tells.md` and the tell rules in `SKILL.md`.
 
 ```text
 MIT License
@@ -60,7 +60,7 @@ SOFTWARE.
 
 ## The Elements of Style
 
-William Strunk Jr., 1918. Public domain. `skills/treeshake/references/elements-of-style.md` is the Markdown transcription published at https://github.com/obra/the-elements-of-style, also released into the public domain.
+William Strunk Jr., 1918. Public domain. `skills/treeshakeprose/references/elements-of-style.md` is the Markdown transcription published at https://github.com/obra/the-elements-of-style, also released into the public domain.
 
 ## Signs of AI writing
 

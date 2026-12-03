@@ -1,6 +1,6 @@
 # AI tells: the pattern catalog
 
-The tell catalog that `treeshake` uses in its shake step. Adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen, MIT License (see THIRD_PARTY_NOTICES.md). Section numbers (§1 to §26) are the ones SKILL.md refers to.
+The tell catalog that `treeshakeprose` uses in its shake step. Adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen, MIT License (see THIRD_PARTY_NOTICES.md). Section numbers (§1 to §26) are the ones SKILL.md refers to.
 
 ## Why AI text sounds the way it does
 

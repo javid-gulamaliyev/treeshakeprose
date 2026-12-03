@@ -1,5 +1,5 @@
 ---
-name: treeshake
+name: treeshakeprose
 description: >-
   Write and edit prose the way a senior engineer would: point first, short
   paragraphs, prose for reasoning and bullets for siblings, real names instead
@@ -13,7 +13,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# treeshake
+# treeshakeprose
 
 A tree shaker drops every module nothing imports. This skill does the same to prose. A sentence ships only if the reader needs it to understand, decide, or act. Everything else is dead code.
 

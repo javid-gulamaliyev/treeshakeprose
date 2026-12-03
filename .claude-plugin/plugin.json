@@ -1,8 +1,8 @@
 {
-  "name": "treeshake",
+  "name": "treeshakeprose",
   "description": "Writing skill: point first, short paragraphs, real names, no AI tells.",
   "version": "1.0.0",
   "author": { "name": "javid-gulamaliyev" },
-  "repository": "https://github.com/javid-gulamaliyev/treeshake",
+  "repository": "https://github.com/javid-gulamaliyev/treeshakeprose",
   "license": "MIT"
 }
