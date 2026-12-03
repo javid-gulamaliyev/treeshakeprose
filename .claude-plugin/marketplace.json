@@ -1,0 +1,14 @@
+{
+  "name": "treeshake",
+  "description": "treeshake: a writing skill for engineers. Point first, short paragraphs, real names, no AI tells.",
+  "owner": {
+    "name": "javid-gulamaliyev"
+  },
+  "plugins": [
+    {
+      "name": "treeshake",
+      "source": "./",
+      "description": "Writing skill: point first, short paragraphs, real names, no AI tells."
+    }
+  ]
+}
