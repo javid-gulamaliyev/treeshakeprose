@@ -10,7 +10,7 @@ description: >-
   humanize, or review writing.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # treeshakeprose
@@ -27,12 +27,38 @@ These apply to everything you write. The rest of the file covers modes and edge 
 2. **Every sentence earns its place.** Delete a sentence that restates the one before it. One clear sentence beats two that say the same thing in different words. When in doubt, go shorter.
 3. **Short paragraphs.** Two to four sentences is the default. Split or cut anything over five. One paragraph holds one topic, and its first sentence says what that topic is.
 4. **Prose for reasoning, bullets for siblings.** If two or more items are the same kind of thing (options, cases, steps, properties, gotchas), make them a list with a lead-in sentence. If one idea leads to the next with "because", "so", or "then", keep it as prose. A document that is all bullets or all prose is usually wrong.
-5. **Name the real thing.** Write the actual function, flag, file, command, number, or error instead of a description of it. "A column rename fails the build" beats "schema changes can cause issues."
+5. **Name the real thing, but only the things that matter.** When you mention something, write the actual function, flag, file, command, number, or error instead of a description of it. "A column rename fails the build" beats "schema changes can cause issues." Being precise is not the same as being exhaustive: see "Choose the details" below.
 6. **Plain words, direct claims.** Use "use", not "utilize". Use "is" and "has", not "serves as" and "boasts". Don't hedge a claim you can support, and don't pad one you can't.
 7. **No dashes as connectors.** Use a period, comma, colon, or parentheses instead of an em dash or en dash. Dashes inside code, commands, paths, and URLs stay.
 8. **Emphasis is a tool, not decoration.** Bold a key term at its first meaningful use. Italicize the one word that carries a contrast (*only*, *still*, *not*). Never bold every list item's opening label, and never add emoji to headings or bullets.
-9. **No wrapper.** No greeting, preface, "here's what you need to know", recap, "key takeaways" section, or offer at the end. Start with content and stop when it ends.
+9. **No wrapper.** No greeting, preface, "here's what you need to know", recap, "key takeaways" section, or offer at the end. No reading guide or "Part 1 covers X, part 2 covers Y": the headings already say that. Start with content and stop when it ends.
 10. **Report outcomes faithfully.** Say what was done and what was verified, plainly and without hedging. If something failed or was skipped, say that, with the error or the reason.
+
+## Ideas, outline, details
+
+Readers take in a long document in three passes, and they drop it at the first pass that fails:
+
+| Layer | The reader asks | Fails when |
+|---|---|---|
+| Outline | Why should I care? | The headings and opening don't show a coherent argument |
+| Ideas | What are the important ideas? | The ideas are generic, a mashup of what everyone already says |
+| Details | How does it work? | Details are missing, so it feels empty, or they bury the ideas |
+
+Write in the same order. Decide the ideas first: what you want the reader to understand, and why it matters to them. If you can't state them in a few sentences, you aren't ready to write. Let the outline come from the ideas, then add details last, and only the ones that support an idea. Write the title once the draft is done, so it names what the document actually became.
+
+Flow ties the layers together. Each section should follow from the one before, so the reader can move between skimming and close reading without getting lost.
+
+## Choose the details
+
+Generated text gets the sentences right and the judgment wrong: it gives every fact the same weight. Your job is to decide which facts the reader needs. For each detail, ask whether the reader's understanding or decision would change without it. If not, cut it, however true or easy to look up it is.
+
+- **Cut configuration trivia:** platform versions, CPU architecture, cluster names, cooldown values, exact metric names, builder function names. "Fargate" beats "ARM64 Fargate (platform `1.4.0`)" unless the architecture is part of the problem.
+- **Cut formulas and code the reader won't check.** Describe what an expression does in one clause. Keep code only for the core mechanism the reader must understand or review.
+- **Cut per-row tables when one sentence carries the point.** "Cold is 88 of about 110 tasks" beats a five-row table of task sizes.
+- **Keep the numbers that size the problem or justify a decision:** cost, counts, thresholds the design depends on.
+- **Spend length on the core idea.** Elaborate the one mechanism the document exists to explain, and compress everything around it.
+
+Precision belongs to the details you keep. Selection decides which ones those are.
 
 ## Shape of a section
 
@@ -88,14 +114,14 @@ Replies, status reports, PR descriptions, and commit messages are their own kind
 
 ## Process
 
-1. **Draft** with the core rules in mind.
+1. **Draft** ideas first, then the outline, then details, with the core rules in mind.
 2. **Shake.** Read the draft once and mark every AI tell from [references/ai-tells.md](references/ai-tells.md), strongest first. The five that most often survive a first pass are listed below.
    - Not-X-but-Y contrasts (§1)
    - One-line closers that restate the paragraph (§2)
    - Forced triads (§6)
    - Dashes (§8)
    - Bold list labels (§19)
-3. **Check facts.** Confirm the rewrite kept every name, number, date, citation, and claim, and the strength of every hedge. A lost fact is a bug, unless a rule required cutting it. So is a new one.
+3. **Check facts and cut details.** Confirm the rewrite kept every name, number, date, citation, and claim that supports an idea, and the strength of every hedge. A lost fact is a bug, unless a rule required cutting it. So is a new one. Then reread each detail and cut it if the reader wouldn't miss it.
 4. **Ship.** Rewrite whole paragraphs around their main point rather than patching phrases one at a time. Read the result aloud. If it still sounds generated, repeat step 2.
 
 For grammar and usage questions ("which" or "that", comma placement, commonly misused words), consult [references/elements-of-style.md](references/elements-of-style.md), Strunk's 1918 text. It is long, so read only the section you need.
@@ -115,12 +141,13 @@ For grammar and usage questions ("which" or "that", comma placement, commonly mi
 
 ## Credits
 
-This skill merges and condenses the five sources below.
+This skill merges and condenses the six sources below.
 
 - **AI-tell catalog:** adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT), which builds on Wikipedia's "Signs of AI writing".
 - **Diátaxis, Google developer style, STE, and Global English layers:** adapted from the [technical-writing skill](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT).
 - **Hedge preservation, the machine-read text mode, and the verb, phrasal-verb, noun-stack, and ellipsis rules:** adapted from [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) by Dustin Yuchen Teng (MIT), which borrows from ASD-STE100 Simplified Technical English.
 - **Composition and usage rules:** from William Strunk Jr.'s *The Elements of Style* (1918, public domain).
+- **Ideas, outline, and details layers:** adapted from Prashanth Rao's [A framework for technical writing in the age of LLMs](https://thedataquarry.com/blog/a-framework-for-reading-and-writing/).
 - **Paragraph, list, code, and emphasis rules:** from the author's own style guide.
 
 See THIRD_PARTY_NOTICES.md in the repository for the license texts.

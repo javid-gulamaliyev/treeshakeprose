@@ -74,12 +74,13 @@ When it edits an existing file, it changes prose only. Code, commands, paths, fr
 
 ## Credits and license
 
-treeshakeprose merges five sources:
+treeshakeprose merges six sources:
 
 - The AI-tell catalog is adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT).
 - The document-mode and sentence rules are adapted from the [pstack technical-writing skill](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT).
 - The hedge-preservation rules and the strict mode for text that programs and agents parse are adapted from [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) by Dustin Yuchen Teng (MIT).
 - The composition rules come from William Strunk Jr.'s *The Elements of Style* (1918, public domain).
+- The ideas, outline, and details layers and the rules for choosing details are adapted from Prashanth Rao's [A framework for technical writing in the age of LLMs](https://thedataquarry.com/blog/a-framework-for-reading-and-writing/).
 - The paragraph, list, code, and emphasis rules are my own.
 
 MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
