@@ -10,7 +10,7 @@ description: >-
   humanize, or review writing.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # treeshakeprose
@@ -44,6 +44,8 @@ Most explanatory sections follow this shape:
 
 Write each bullet as a plain statement. Keep bullets parallel in grammar and short enough to scan. Number them only when order matters.
 
+Use a table only when the reader compares short values across rows: a word to a few per cell. Sentence-long cells, generic rows ("Gains", "Costs") and rows that only list product names cost attention without teaching. Say the contrast in a sentence, show structure with a small diagram, give one example per side, and put parallel points in bullets.
+
 Headings name what the section holds, in sentence case: "How the six options compare", not "The Decision, On One Screen". Use one top-level heading per page, skip no levels, and don't open a section with a sentence that repeats its heading.
 
 ## Code
@@ -52,6 +54,7 @@ Headings name what the section holds, in sentence case: "How the six options com
 - Give every fenced block a language tag. Keep lines narrow, and put a comment on its own line above the code it explains.
 - Merge related small examples (variations, before and after) into one block, separated by comment dividers such as `// --- with strict mode:`. Each fence costs vertical space.
 - Trim examples to the concept. Replace irrelevant context with a comment. Each example should make sense on its own.
+- Distill a source's example instead of copying it. Keep the lines, columns, and values that show the point; drop the incidental (the author's `user@host` prompt, unused columns, rows repeated between a before and after). Mark cuts in output with `…`, and never invent output. Then say what to notice, with a comment at the token or a sentence next to the block.
 - Write real paths and commands. Make every count, path, or tree you state true at the time you write it.
 
 ## Pick the mode first
@@ -63,6 +66,8 @@ Decide what kind of document you are writing before you write it. Don't mix kind
 - **Reference:** the reader looks up a fact. Be dry, complete, and certain, and mirror the structure of the thing described.
 - **Explanation:** the reader wants to understand why. Cover one topic, with its context, trade-offs, and history. You can have an opinion here, and only here.
 
+Text that a program or another agent will parse is a kind of its own too: tool and function descriptions, error messages, system prompts, inter-agent instructions. No one can ask the writer what was meant, so tighten the sentence rules below. Write one instruction per sentence, as a command, in under 20 words. Lock each term to one meaning and never swap in a synonym. Use no semicolons, and state every condition, scope, and number in full, even when the sentence gets longer.
+
 Replies, status reports, PR descriptions, and commit messages are their own kind: a briefing. The reader already has the background, so give the outcome first, then what changed, then anything they must do or decide. A reviewer should be able to read a PR description in under a minute. Link logs and long tables instead of pasting them.
 
 ## Sentences
@@ -73,6 +78,11 @@ Replies, status reports, PR descriptions, and commit messages are their own kind
 - Vary sentence length and openings. Don't start consecutive sentences with the same word.
 - Make every "it", "this", and "they" point at one obvious noun. Keep "only" and "not" next to the word they modify.
 - Call each thing by one name throughout. Give each word one meaning.
+- Use the verb, not a noun made from it: "analyze the log", not "perform an analysis of the log". The noun form adds a filler verb and hides who acts.
+- Prefer one plain verb to a phrasal verb: "start", not "spin up"; "contact", not "reach out"; "read", not "dive into". The two words together mean something the parts don't predict, which trips up translators and non-native readers.
+- Stack at most three nouns. "The handler that sets task-queue priority" beats "the agent task queue priority handler".
+- Don't drop articles, subjects, or verbs to save words. "Files not backed up will be lost" leaves the reader guessing which files.
+- Prefer two sentences to one joined by a semicolon.
 - Skip idioms, metaphors, and Latin abbreviations ("e.g.", "etc."). Never write "simply", "easy", "just", or "quickly" in a procedure.
 - Use serial commas, straight quotes, and link text that says where the link goes.
 
@@ -85,7 +95,7 @@ Replies, status reports, PR descriptions, and commit messages are their own kind
    - Forced triads (§6)
    - Dashes (§8)
    - Bold list labels (§19)
-3. **Check facts.** Confirm the rewrite kept every name, number, date, citation, and claim. A lost fact is a bug, unless a rule required cutting it.
+3. **Check facts.** Confirm the rewrite kept every name, number, date, citation, and claim, and the strength of every hedge. A lost fact is a bug, unless a rule required cutting it. So is a new one.
 4. **Ship.** Rewrite whole paragraphs around their main point rather than patching phrases one at a time. Read the result aloud. If it still sounds generated, repeat step 2.
 
 For grammar and usage questions ("which" or "that", comma placement, commonly misused words), consult [references/elements-of-style.md](references/elements-of-style.md), Strunk's 1918 text. It is long, so read only the section you need.
@@ -96,14 +106,20 @@ For grammar and usage questions ("which" or "that", comma placement, commonly mi
 - If the writer supplied a sample of their own writing, match its sentence length, word choice, and punctuation. The sample overrides these rules, including the rule on dashes.
 - Keep what carries the writer's voice: specific odd details, mixed feelings, asides, deliberate fragments in informal text. Informal chat with no tells should come back unchanged.
 - In file mode, change prose only. Leave code, commands, paths, front matter, data, and link targets exactly as they are.
+- Keep the writer's confidence. "May have failed" stays "may have failed", and "could be caused by X" never becomes "X is the cause". Hedges are the most tempting words to cut, but a hedge reports what the writer knows. Upgrading it to a fact changes the claim.
+- Add nothing the source didn't say. A rewrite that reads better because it supplies a cause, a frequency, or a mechanism has stopped being a rewrite.
+- Stop when the text is unambiguous, not when it is shortest. Past that point, compression costs the reader time.
+- Editing fixes form, not substance. If the text has nothing to say, a clean rewrite is still empty: say so instead of polishing it.
+- When asked only to rewrite, return the rewritten text alone. If you kept a longer phrase on purpose, add one line, `Kept as-is:`, naming the phrase and the precision a shorter one would lose. If the text already reads well, say so and leave it.
 - Calibrate. Fixing a tell doesn't mean swinging to its opposite. Removing decorative bold isn't the same as removing all emphasis, and cutting filler isn't the same as cutting explanation.
 
 ## Credits
 
-This skill merges and condenses the four sources below.
+This skill merges and condenses the five sources below.
 
 - **AI-tell catalog:** adapted from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT), which builds on Wikipedia's "Signs of AI writing".
 - **Diátaxis, Google developer style, STE, and Global English layers:** adapted from the [technical-writing skill](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT).
+- **Hedge preservation, the machine-read text mode, and the verb, phrasal-verb, noun-stack, and ellipsis rules:** adapted from [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) by Dustin Yuchen Teng (MIT), which borrows from ASD-STE100 Simplified Technical English.
 - **Composition and usage rules:** from William Strunk Jr.'s *The Elements of Style* (1918, public domain).
 - **Paragraph, list, code, and emphasis rules:** from the author's own style guide.
 
