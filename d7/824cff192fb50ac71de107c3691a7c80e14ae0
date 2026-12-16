@@ -1,0 +1,25 @@
+skills/treeshakeprose/SKILL.md
+  s_187559caca6320::t_45e3ec39f30948 144
+  s_187559caca6320::t_18afe93d52b8bb 13,124
+  s_187559caca6320::t_b46aa306eec6de 30,34,37-62,117,150
+README.md
+  s_187559caca6320::t_c208906c6b9ab5 77,83
+.claude-plugin/plugin.json
+  s_187559caca6320::t_18afe93d52b8bb 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "d7824cff192fb50ac71de107c3691a7c80e14ae0",
+  "prompts": {},
+  "sessions": {
+    "s_187559caca6320": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67eaa6bd-9606-4dc4-a651-035d8463574d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Javid Gulamaliyev <javidgulamaliyev@commonroom.io>"
+    }
+  }
+}
